@@ -4,7 +4,7 @@ Here you will find additional detail on how components of C-Ray work together, a
 
 Quick links:
 
-* Project Structure
+* [Project Structure](https://github.com/VKoskiv/c-ray/wiki/Project-Structure)
 * Contributing
 * Components
 * Supported Features
