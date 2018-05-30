@@ -8,5 +8,5 @@ Here you will find additional detail on how components of C-Ray work together, a
 * [Components](https://github.com/VKoskiv/c-ray/wiki/Components)
 * [Architecture](https://github.com/VKoskiv/c-ray/wiki/Architecture)
 * Supported Features
-* Contributing
+* [Contributing](https://github.com/VKoskiv/c-ray/wiki/Contributing)
 * ToDo
