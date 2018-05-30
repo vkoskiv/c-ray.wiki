@@ -1,6 +1,6 @@
-# Welcome to the c-ray wiki!
+# Welcome to the C-ray wiki!
 
-Here you will find additional detail on how components of C-Ray work together, along with information about the project structure, roadmap as well as how you can contribute.
+Here you will find additional detail on how components of C-ray work together, along with information about the project structure, roadmap as well as how you can contribute.
 
 ## Quick links:
 
