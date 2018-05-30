@@ -6,6 +6,6 @@ Here you will find additional detail on how components of C-Ray work together, a
 
 * [Project Structure](https://github.com/VKoskiv/c-ray/wiki/Project-Structure)
 * Contributing
-* Components
+* [Components](https://github.com/VKoskiv/c-ray/wiki/Components)
 * Supported Features
 * ToDo
