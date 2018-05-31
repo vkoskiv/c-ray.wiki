@@ -5,7 +5,7 @@ Broken down into sections, as they can be found in the default scene.json.
 At this time, you should provide all the configuration options in the JSON until I've implemented sane defaults to override instead.
 
 ## version
-Leave at 1.0. Just futureproofing in case I add features later that are not backwards-compatible.
+Leave at 1.0. Just futureproofing in case features are added later that are not backwards-compatible.
 
 ## renderer
 * `threadCount` - Amount of threads to render with. `0` defaults to system logical core count.
