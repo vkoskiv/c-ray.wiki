@@ -45,15 +45,15 @@ Leave at 1.0. Just futureproofing in case I add features later that are not back
 
 ## transform
 
-Transforms are used for most objects, excluding (for now) spheres and lights. Those have a set location.
+Transforms are used to move, rotate and scale most objects, excluding (for now) spheres and lights.
 
 ### Transform parameters:
 * `type` - Transform type. These are listed below, including the required parameters for each.
-* `x` - X displacement, if needed
-* `y` - Y displacement, if needed
-* `z` - Z displacement, if needed
-* `degrees` - degrees to rotate, if needed
-* `scale` - scale factor to scale an object by, if needed
+* `x` - X displacement/scale factor, if needed
+* `y` - Y displacement/scale factor, if needed
+* `z` - Z displacement/scale factor, if needed
+* `degrees` - degrees to rotate an object by, if needed
+* `scale` - scale factor to uniformly scale an object by, if needed
 
 ### Transform types and required parameters for each
 
@@ -78,8 +78,47 @@ Required parameters: `scale`
 
 ## color
 
+Colors are only used to set the ambient color, and sphere colors.
+
+### color parameters:
+* `r` - Red value, from 0.0 to 1.0
+* `g` - Green value, from 0.0 to 1.0
+* `b` - Blue value, from 0.0 to 1.0
+* `a` - (Optional) Alpha transparency value, from 0.0 to 1.0
+
+## coordinate
+
+Coordinates are only used to set the positions for objects that don't yet use transforms.
+
+### coordinate parameters:
+* `x` - X coordinate in space
+* `y` - Y coordinate in space
+* `z` - Z coordinate in space
+
 ## light
+
+Lights are fairly simple for now. It's actually just a point light, and we calculate a random distribution within the given `radius` to approximate area lights.
+
+### light parameters:
+* `pos` - coordinate object, the location of this light.
+* `radius` - radius (size) of this light.
+* `color` - color object, the color of this light.
+* `intensity` - The brightness of this light.
 
 ## sphere
 
+Spheres are again fairly simple, just a point and a radius in space, with color and reflectivity.
+
+### sphere parameters:
+* `pos` - coordinate object, the location of this sphere.
+* `color` - color object, the color of this sphere
+* `reflectivity` - The reflectivity of this sphere, from 0.0 -> 1.0
+* `radius` - The size of this sphere
+
 ## OBJ
+
+OBJs are the 3D models that you can export from popular programs like Blender.
+
+### OBJ parameters:
+* `fileName` - The file name to load from. If not found, will be skipped (with error message)
+* `transforms` - Array of transform objects to apply to this mesh. (**For now please make sure translate transforms are last in this array! Otherwise you get weird behavior**)
