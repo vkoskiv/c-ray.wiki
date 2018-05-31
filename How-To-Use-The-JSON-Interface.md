@@ -40,3 +40,46 @@ Leave at 1.0. Just futureproofing in case I add features later that are not back
 * `lights` - Array of lights to be placed in the scene
 * `spheres` - Array of spheres to be placed in the scene
 * `OBJs` - Array of 3D models to be placed in the scene
+
+# Object types and their usage
+
+## transform
+
+Transforms are used for most objects, excluding (for now) spheres and lights. Those have a set location.
+
+### Transform parameters:
+* `type` - Transform type. These are listed below, including the required parameters for each.
+* `x` - X displacement, if needed
+* `y` - Y displacement, if needed
+* `z` - Z displacement, if needed
+* `degrees` - degrees to rotate, if needed
+* `scale` - scale factor to scale an object by, if needed
+
+### Transform types and required parameters for each
+
+* `rotateX` - Rotate the object in the X axis by N degrees
+
+Required parameters: `degrees`
+* `rotateY` - Rotate the object in the Y axis by N degrees
+
+Required parameters: `degrees`
+* `rotateZ` - Rotate the object in the Z axis by N degrees
+
+Required parameters: `degrees`
+* `translate` - Translate the object (move it around) in 3D Space by +/- X, Y, Z
+
+Required parameters: `X`, `Y`, `Z`
+* `scale` - Scale the object by a +/- factor in the X, Y, Z axis
+
+Required parameters: `X`, `Y`, `Z`
+* `scaleUniform` - Scale an object uniformly on all axis by a scaling factor
+
+Required parameters: `scale`
+
+## color
+
+## light
+
+## sphere
+
+## OBJ
