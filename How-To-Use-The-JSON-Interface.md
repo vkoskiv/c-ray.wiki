@@ -1,6 +1,7 @@
 # A detailed overview on using the JSON scene definition format.
 
-Broken down into sections, as they can be found in the default scene.json
+Broken down into sections, as they can be found in the default scene.json.
+
 At this time, you should provide all the configuration options in the JSON until I've implemented sane defaults to override instead.
 
 ## version
