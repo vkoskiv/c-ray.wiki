@@ -9,6 +9,10 @@ Thus, the `crayOBJ` data structure only has to keep track of an offset, and amo
 
 > int firstVectorIndex;
 
+## Single, global coordinate system
+
+C-ray doesn't use local coordinates for vertex data. All objects are transformed within the global coordinate system.
+
 ## Left-hand coordinate system (Y up world)
 
 This is something that I'm looking to change, since any models you export from, say, Blender, will be mirrored on one axis.
