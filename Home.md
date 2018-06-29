@@ -8,6 +8,7 @@ Here you will find additional detail on how components of C-ray work together, a
 * [Components](https://github.com/VKoskiv/c-ray/wiki/Components)
 * [Architecture](https://github.com/VKoskiv/c-ray/wiki/Architecture)
 * [How To Use The JSON Interface](https://github.com/VKoskiv/c-ray/wiki/How-To-Use-The-JSON-Interface)
+* [Writing your own rayTrace()](https://github.com/VKoskiv/c-ray/wiki/Writing-your-own-rayTrace()-function)
 * Supported Features
 * [Contributing](https://github.com/VKoskiv/c-ray/wiki/Contributing)
 * [To-Do](https://github.com/VKoskiv/c-ray/wiki/TODO)
