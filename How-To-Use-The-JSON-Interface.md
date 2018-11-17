@@ -11,7 +11,6 @@ Leave at 1.0. Just futureproofing in case features are added later that are not 
 * `threadCount` - Amount of threads to render with. `0` defaults to system logical core count.
 * `sampleCount` - Amount of samples to render. More samples -> Smoother image with less noise.
 * `antialiasing` - Enable or disable antialiasing. (Reduces jagged edges)
-* `newRenderer` - Enable or disable the new recursive (but buggy!) rendering algorithm.
 * `tileWidth` - Width of the tiles the image is quantised into.
 * `tileHeight` - Height of the tiles the image is quantised into.
 * `tileOrder` - Order the tiles are rendered in. Doesn't affect render time, mostly just helps with debugging when you can decide roughly which part of the image is rendered first. Available options are: `normal`, `random`, `topToBottom`, `fromMiddle`, `toMiddle`.
