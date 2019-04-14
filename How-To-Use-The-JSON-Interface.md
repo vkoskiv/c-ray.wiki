@@ -10,6 +10,7 @@ Leave at 1.0. Just futureproofing in case features are added later that are not 
 ## renderer
 * `threadCount` - Amount of threads to render with. `0` defaults to system logical core count.
 * `sampleCount` - Amount of samples to render. More samples -> Smoother image with less noise.
+* `bounces` - The amount of times a ray can bounce in the scene. This determines reflection depth.
 * `antialiasing` - Enable or disable antialiasing. (Reduces jagged edges)
 * `tileWidth` - Width of the tiles the image is quantised into.
 * `tileHeight` - Height of the tiles the image is quantised into.
