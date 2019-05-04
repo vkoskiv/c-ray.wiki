@@ -28,7 +28,6 @@ The transform system, again, is very simple.
 You can rotate models, scale them and move them around using numeric coordinates and degrees.
 Transforms are computed and applied on the actual source coordinates, before rendering.
 
-## Primitive default raytracer
+## Primitive default pathtracer
 
-I am currently working on improving my math/physics knowledge to prepare for expanding C-ray's rather primitive raytracer into a full unbiased path tracer.
-This takes time, but please do get in touch if you have suggestions for improvements!
+The default pathtracer is really slow to converge, especially with small lights. This is a known problem I'll fix once I learn to sample PDFs better.
