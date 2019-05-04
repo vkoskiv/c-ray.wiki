@@ -4,6 +4,9 @@ Broken down into sections, as they can be found in the default scene.json.
 
 At this time, you should provide all the configuration options in the JSON until I've implemented sane defaults to override instead.
 
+This technical spec for the scene format is volatile, and this documentation may be out of date. Please refer to the example scene file `input/scene.json` for the latest example of how it works.
+For now backwards compatibility is not considered, so your custom scene files may break.
+
 ## version
 Leave at 1.0. Just futureproofing in case features are added later that are not backwards-compatible.
 
@@ -38,12 +41,12 @@ Leave at 1.0. Just futureproofing in case features are added later that are not 
 * `areaLights` - Enable or disable approximated area lights (And thus, soft shadows)
 * `inputFilePath` - The file path from which the source files (OBJ meshes, MTL files) are to be retrieved from, relative to the working directory (Usually the project root)
 * `lights` - Array of lights to be placed in the scene
-* `spheres` - Array of spheres to be placed in the scene
-* `OBJs` - Array of 3D models to be placed in the scene
+* `primitives` - Array of geometric primitives to be placed in the scene (spheres, ellipses, etc)
+* `meshes` - Array of 3D meshes to be placed in the scene
 
 # Object types and their usage
 
-## transform
+## Transform
 
 Transforms are used to move, rotate and scale most objects, excluding (for now) spheres and lights.
 
@@ -79,17 +82,17 @@ Required parameters: `X`, `Y`, `Z`
 
 Required parameters: `scale`
 
-## color
+## Color
 
 Colors are only used to set the ambient color, and sphere colors.
 
-### color parameters:
+### Color parameters:
 * `r` - Red value, from 0.0 to 1.0
 * `g` - Green value, from 0.0 to 1.0
 * `b` - Blue value, from 0.0 to 1.0
 * `a` - (Optional) Alpha transparency value, from 0.0 to 1.0
 
-## coordinate
+## Coordinate
 
 Coordinates are only used to set the positions for objects that don't yet use transforms.
 
@@ -98,30 +101,31 @@ Coordinates are only used to set the positions for objects that don't yet use tr
 * `y` - Y coordinate in space
 * `z` - Z coordinate in space
 
-## light
+## Light
 
 Lights are fairly simple for now. It's actually just a point light, and we calculate a random distribution within the given `radius` to approximate area lights.
 
-### light parameters:
+### Light parameters:
 * `pos` - coordinate object, the location of this light.
 * `radius` - radius (size) of this light.
 * `color` - color object, the color of this light.
 * `intensity` - The brightness of this light.
 
-## sphere
+## Primitive
 
-Spheres are again fairly simple, just a point and a radius in space, with color and reflectivity.
+For now we only support spheres, this will be expanded later.
 
-### sphere parameters:
+### Primitive parameters:
+* `type` - Type of primitive, in this case `sphere`
 * `pos` - coordinate object, the location of this sphere.
 * `color` - color object, the color of this sphere
 * `reflectivity` - The reflectivity of this sphere, from 0.0 -> 1.0
 * `radius` - The size of this sphere
 
-## OBJ
+## Mesh
 
-OBJs are the 3D models that you can export from popular programs like Blender.
+Meshes are the 3D models that you can export from popular programs like Blender.
 
-### OBJ parameters:
+### Mesh parameters:
 * `fileName` - The file name to load from. If not found, will be skipped (with error message)
 * `transforms` - Array of transform objects to apply to this mesh. (**For now please make sure translate transforms are last in this array! Otherwise you get weird behavior**)
