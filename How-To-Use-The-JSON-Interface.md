@@ -74,7 +74,7 @@ Required parameters: `degrees` or `radians`
 Required parameters: `degrees` or `radians`
 * `translate` - Translate the object (move it around) in 3D Space by +/- X, Y, Z
 
-Required parameters: `X`, `Y`, `Z`, up to 2 can be omitted, defaults to `1.0`
+Required parameters: `X`, `Y`, `Z`, up to 2 can be omitted, defaults to `0.0`
 * `scale` - Scale the object by a +/- factor in the X, Y, Z axis
 
 Required parameters: `X`, `Y`, `Z`, up to 2 can be omitted, defaults to `1.0`
