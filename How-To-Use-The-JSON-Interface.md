@@ -20,6 +20,7 @@ Leave at 1.0. Just futureproofing in case features are added later that are not 
 * `tileOrder` - Order the tiles are rendered in. Doesn't affect render time, mostly just helps with debugging when you can decide roughly which part of the image is rendered first. Available options are: `normal`, `random`, `topToBottom`, `fromMiddle`, `toMiddle`.
 
 ## display
+* `enabled` - Enable or disable SDL window (Useful for scripts that repeatedly invoke C-ray)
 * `isFullscreen` - Enable or disable fullscreen mode for SDL render preview window
 * `isBorderless` - Enable or disable window borders for SDL render preview window.
 * `windowScale` - Adjust the size of the SDL render preview window. This is a multiplier from 0.0->1.0 (i.e. 0.5 is one half the size of 1.0)
