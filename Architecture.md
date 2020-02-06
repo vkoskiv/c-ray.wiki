@@ -3,7 +3,7 @@
 ## Shared scene data
 
 C-ray uses shared, global arrays for polygons, vertices, texture coordinates and normals. You don't have to worry about this, as all the management is already complete and (somewhat) tested. This choice was made to simplify memory management.
-Thus, the `crayOBJ` data structure only has to keep track of an offset, and amount of a given element belonging to it, like so:
+Thus, the `mesh` data structure only has to keep track of an offset, and amount of a given element belonging to it, like so:
 
 > int vertexCount;
 
@@ -28,6 +28,6 @@ The transform system, again, is very simple.
 You can rotate models, scale them and move them around using numeric coordinates and degrees.
 Transforms are computed and applied on the actual source coordinates, before rendering.
 
-## Primitive default pathtracer
+## Primitive material system
 
-The default pathtracer is really slow to converge, especially with small lights. This is a known problem I'll fix once I learn to sample PDFs better.
+The material system is still very limited. You can't mix shaders, and there's only a few shaders that aren't very realistic. Something to work on!
