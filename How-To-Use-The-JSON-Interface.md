@@ -20,13 +20,19 @@ Send it to a friend to check out! Better yet, send your scenes to me!
 Leave at 1.0. Just futureproofing in case features are added later that are not backwards-compatible.
 
 ## renderer
-* `threadCount` - Amount of threads to render with. `0` defaults to system logical core count.
-* `sampleCount` - Amount of samples to render. More samples -> Smoother image with less noise.
+* `threads` - Amount of threads to render with. `0` defaults to system logical core count.
+* `samples` - Amount of samples to render. More samples -> Smoother image with less noise.
 * `bounces` - The amount of times a ray can bounce in the scene. This determines reflection depth.
 * `antialiasing` - Enable or disable antialiasing. (Reduces jagged edges)
 * `tileWidth` - Width of the tiles the image is quantised into.
 * `tileHeight` - Height of the tiles the image is quantised into.
 * `tileOrder` - Order the tiles are rendered in. Doesn't affect render time, mostly just helps with debugging when you can decide roughly which part of the image is rendered first. Available options are: `normal`, `random`, `topToBottom`, `fromMiddle`, `toMiddle`.
+* `outputFilePath` - The file path in which the output image will be written to, relative to the working directory (Usually the project root)
+* `outputFileName` - Name prefix of the output image file
+* `fileType` - File type of the output image file. Available options are: `png` and `bmp` (Stick to PNG as it's losslessly compressed)
+* `count` - The number postfix of the image file
+* `width` - Width of the image in pixels
+* `height` - Height of the image in pixels
 
 ## display
 * `enabled` - Enable or disable SDL window (Useful for scripts that repeatedly invoke C-ray)
@@ -36,21 +42,12 @@ Leave at 1.0. Just futureproofing in case features are added later that are not 
 
 ## camera
 * `FOV` - Camera field of vision. The smaller the value, the narrower the field of vision.
-* `aperture` - Aperture of the camera. So far there is no 'focal plane', so everything just sort of becomes blurry if this is above `0.0`
+* `focalDistance` - Camera focal distance. The distance at which everything is in focus if the aperture is > 0.0f
+* `aperture` - Aperture of the camera.
 * `transforms` - Array of transforms for the camera. (For now, make sure the translate transform is first in this list!)
 
 ## scene
-* `filePath` - The file path in which the output image will be written to, relative to the working directory (Usually the project root)
-* `fileName` - Name prefix of the output image file
-* `count` - The number postfix of the image file
-* `width` - Width of the image in pixels
-* `height` - Height of the image in pixels
-* `fileType` - File type of the output image file. Available options are: `png` and `bmp` (Stick to PNG as it's losslessly compressed)
-* `ambientColor` - This color to every pixel in the final image where the ray didn't hit anything within 20k distance units. It's a dark turquoise by default.
-* `contrast` - Currently unused
-* `areaLights` - Enable or disable approximated area lights (And thus, soft shadows)
-* `inputFilePath` - The file path from which the source files (OBJ meshes, MTL files) are to be retrieved from, relative to the working directory (Usually the project root)
-* `lights` - Array of lights to be placed in the scene
+* `ambientColor` - This color to every pixel in the final image where the ray didn't hit anything within 20k distance units. The color is linearly interpolated between `down` and `up`, and optionally you can put a `hdr` key in here with a path to a Radiance HDR file, it will be loaded and used as the environment map for realistic lighting. Refer to `input/hdr.json` for an example of this.
 * `primitives` - Array of geometric primitives to be placed in the scene (spheres, ellipses, etc)
 * `meshes` - Array of 3D meshes to be placed in the scene
 
@@ -111,16 +108,6 @@ Coordinates are only used to set the positions for objects that don't yet use tr
 * `y` - Y coordinate in space
 * `z` - Z coordinate in space
 
-## Light
-
-Lights are fairly simple for now. It's actually just a point light, and we calculate a random distribution within the given `radius` to approximate area lights.
-
-### Light parameters:
-* `pos` - coordinate object, the location of this light.
-* `radius` - radius (size) of this light.
-* `color` - color object, the color of this light.
-* `intensity` - The brightness of this light.
-
 ## Primitive
 
 For now we only support spheres, this will be expanded later.
@@ -129,7 +116,10 @@ For now we only support spheres, this will be expanded later.
 * `type` - Type of primitive, in this case `sphere`
 * `pos` - coordinate object, the location of this sphere.
 * `color` - color object, the color of this sphere
-* `reflectivity` - The reflectivity of this sphere, from 0.0 -> 1.0
+* `bsdf` - The BSDF to use. `metal`, `glass`, `emissive` and `lambertian` are supported.
+* `IOR` - Index of refraction if it's a glass BSDF
+* `roughness`- Roughness of the surface if it's glass or metal
+* `intensity` - Brightness of the lamp if it is `emissive`
 * `radius` - The size of this sphere
 
 ## Mesh
@@ -138,4 +128,8 @@ Meshes are the 3D models that you can export from popular programs like Blender.
 
 ### Mesh parameters:
 * `fileName` - The file name to load from. If not found, will be skipped (with error message)
+* `bsdf` - The BSDF to use. `metal`, `glass`, `emissive` and `lambertian` are supported.
+* `IOR` - Index of refraction if it's a glass BSDF
+* `roughness`- Roughness of the surface if it's glass or metal
+* `intensity` - Brightness of the lamp if it is `emissive`
 * `transforms` - Array of transform objects to apply to this mesh. (**For now please make sure translate transforms are last in this array! Otherwise you get weird behavior**)
