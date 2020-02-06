@@ -7,6 +7,15 @@ At this time, you should provide all the configuration options in the JSON until
 This technical spec for the scene format is volatile, and this documentation may be out of date. Please refer to the example scene file `input/scene.json` for the latest example of how it works.
 For now backwards compatibility is not considered, so your custom scene files may break.
 
+# Bundling scenes
+
+There is now a useful script available if you have python3 installed on your system.
+
+In the project root, do:
+`./scripts/bundle.py input/<somefile>.json`
+The script will scan for all assets referenced in that JSON file and bundle a nice portable .zip file for you.
+Send it to a friend to check out! Better yet, send your scenes to me!
+
 ## version
 Leave at 1.0. Just futureproofing in case features are added later that are not backwards-compatible.
 
