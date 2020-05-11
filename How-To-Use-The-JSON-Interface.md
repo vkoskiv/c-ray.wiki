@@ -91,9 +91,10 @@ Required parameters: `scale`
 
 ## Color
 
-Colors are only used to set the ambient color, and sphere colors.
+Colors are only used to set the ambient color, and sphere/emitter colors.
 
 ### Color parameters:
+* `blackbody` - Color temperature in degrees kelvin, i.e. 5900 for daylight. (If this is provided, it will override any other values given.)
 * `r` - Red value, from 0.0 to 1.0
 * `g` - Green value, from 0.0 to 1.0
 * `b` - Blue value, from 0.0 to 1.0
