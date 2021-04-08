@@ -1,5 +1,7 @@
 # Some things I'd love to implement
 
+UPDATE: As of 2021-04-08, [network rendering](https://github.com/vkoskiv/c-ray/wiki/Using-cluster-rendering) has been implemented!
+
 ## Network rendering.
 
 Set up some worker computers on a local network:
