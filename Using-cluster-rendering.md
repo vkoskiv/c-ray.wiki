@@ -29,8 +29,8 @@ With that being said, here's a secure way to run a render over the open internet
 
 `ssh -L 2222:127.0.0.1:2222 username@target`
 
-This will forward the default port from that machine, over a SSL tunnel to our local machine. Run a worker node on that remote machine as specified above, then connect to it like you would to a local node:
+This will forward the default port from that machine, over a SSH tunnel to our local machine. Run a worker node on that remote machine as specified above, then connect to it like you would to a local node:
 
 `bin/c-ray input/some-scene.json --nodes 127.0.0.1`
 
-The extra latency shouldn't cause issues, but don't be surprised if you encounter issues. The protocol is still very much under development!
+The extra latency shouldn't cause issues, but don't be surprised if you encounter them. The protocol is still very much under development!
