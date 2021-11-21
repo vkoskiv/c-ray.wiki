@@ -20,6 +20,8 @@ If no port is specified for a worker, `2222` is assumed. If you specify a list w
 
 The master node will set up like normal, and then send all the assets referenced in the specified scene to all the worker nodes. The worker nodes will then locally set up their state, and report when they are ready for rendering. When all the worker nodes are ready, the render will begin.
 
+If you're working on a laptop and don't want to burn your lap, you can offload your render entirely to network workers. If network rendering is in use, you can override your *local* thread count to zero with `-j 0` in your arguments.
+
 # Important security caveat:
 I would highly encourage you to carefully consider before exposing a c-ray worker node to the open internet. As a developer-oriented project, the c-ray render protocol and implementation have *not* yet been audited and are likely to contain security-critical bugs. As specified in the MIT license, I am in no way responsible if you encounter a security breach on your system via a compromised c-ray worker node.
 
